@@ -6,14 +6,14 @@ NODE_CLASS_MAPPINGS = {
     "ImageOverlaySimple": ImageOverlaySimple,
     "TextureInpaintingPrep": TextureInpaintingPrep,
     "TextureInpaintingRestore": TextureInpaintingRestore,
-    "CombineGrayscaleMRH": CombineGrayscaleMRH,
+    "CombineGrayscalePak": CombineGrayscalePak,
 }
 # 节点显示名称映射（可选）
 NODE_DISPLAY_NAME_MAPPINGS = {
     "ImageOverlaySimple": "Image Overlay Simple",
     "TextureInpaintingPrep": "Texture Inpainting Prep",
     "TextureInpaintingRestore": "Texture Inpainting Restore",
-    "CombineGrayscaleMRH": "Combine Grayscale MRH",
+    "CombineGrayscalePak": "Combine Grayscale Pak",
 }
 # 导出映射
 __all__ = [

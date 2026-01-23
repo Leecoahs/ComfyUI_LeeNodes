@@ -147,40 +147,32 @@ class TextureInpaintingRestore:
         return (output_tensor,)
 
 
-class CombineGrayscaleMRH:
+class CombineGrayscalePak:
     """
-    合并单通道灰度图metalness、roughness和height为RGB纹理
-    - 通道映射：
-      * metalness (金属度) -> R通道 (红色)
-      * roughness (粗糙度) -> G通道 (绿色)
-      * height (高度) -> B通道 (蓝色)
+    合并单通道灰度图roughness、height、metalness、AO为RGB纹理
     """
 
     DESCRIPTION =     """
-    合并单通道灰度图metalness、roughness和height为RGB纹理
-    - 通道映射：
-      * metalness (金属度) -> R通道 (红色)
-      * roughness (粗糙度) -> G通道 (绿色)
-      * height (高度) -> B通道 (蓝色)
+    合并单通道灰度图roughness、height、metalness、AO为RGB纹理
     """
     @classmethod
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "metalness": ("IMAGE",),
-                "roughness": ("IMAGE",),
-                "height": ("IMAGE",),
+                "r": ("IMAGE",),
+                "g": ("IMAGE",),
+                "b": ("IMAGE",),
             }
         }
 
     RETURN_TYPES = ("IMAGE",)
-    RETURN_NAMES = ("pbrMRH",)
+    RETURN_NAMES = ("pbr_pak",)
     FUNCTION = "combine"
     CATEGORY = "LeeNodes/Texture"
 
-    def combine(self, metalness, roughness, height):
+    def combine(self, r, g, b):
             return (torch.stack([
-        metalness.squeeze(-1),
-        roughness.squeeze(-1), 
-        height.squeeze(-1)
+        r.squeeze(-1),
+        g.squeeze(-1), 
+        b.squeeze(-1)
     ], dim=-1),)
